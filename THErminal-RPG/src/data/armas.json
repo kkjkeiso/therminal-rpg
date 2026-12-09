@@ -33,7 +33,8 @@
     "dano": 14,
     "scaling": "forca",
     "requisitos": { "forca": 14 },
-    "descricao": "Pesado. Quem aguenta usar, destrói. Escala com Força."
+    "descricao": "Pesado. Quem aguenta usar, destrói. Escala com Força.",
+    "preco": 60
   },
   "cajado_sombrio": {
     "id": "cajado_sombrio",
@@ -42,7 +43,8 @@
     "dano": 10,
     "scaling": "inteligencia",
     "requisitos": { "inteligencia": 14 },
-    "descricao": "Entalhado com runas de trevas. Ressoa com poder arcano."
+    "descricao": "Entalhado com runas de trevas. Ressoa com poder arcano.",
+    "preco": 70
   },
   "adaga_sombra": {
     "id": "adaga_sombra",
@@ -60,7 +62,8 @@
     "dano": 12,
     "scaling": "forca",
     "requisitos": { "forca": 12 },
-    "descricao": "Comprida, precisa, letal a distância. Escala com Força."
+    "descricao": "Comprida, precisa, letal a distância. Escala com Força.",
+    "preco": 50
   },
   "grimorio_sangue": {
     "id": "grimorio_sangue",
@@ -79,5 +82,129 @@
     "scaling": "inteligencia",
     "requisitos": { "inteligencia": 18 },
     "descricao": "Forjado no primeiro amanhecer. Drena a alma de quem ataca. Escala com Inteligência."
+  },
+  "espada_longa": {
+    "id": "espada_longa",
+    "nome": "Espada Longa",
+    "tipo": "espada",
+    "dano": 11,
+    "scaling": "forca",
+    "requisitos": { "forca": 12 },
+    "descricao": "Lâmina de cavaleiro, equilibrada e resistente. Escala com Força."
+  },
+  "katana": {
+    "id": "katana",
+    "nome": "Katana",
+    "tipo": "katana",
+    "dano": 10,
+    "scaling": "destreza",
+    "requisitos": { "destreza": 12 },
+    "descricao": "Lâmina curva de fio impecável. Escala com Destreza."
+  },
+  "maca_sagrada": {
+    "id": "maca_sagrada",
+    "nome": "Maça Sagrada",
+    "tipo": "maca",
+    "dano": 8,
+    "scaling": "fe",
+    "requisitos": { "fe": 12 },
+    "descricao": "Abençoada por sacerdotes. Escala com Fé."
+  },
+  "punhal_ladrao": {
+    "id": "punhal_ladrao",
+    "nome": "Punhal de Ladrão",
+    "tipo": "faca",
+    "dano": 8,
+    "scaling": "destreza",
+    "requisitos": { "destreza": 10 },
+    "descricao": "Pequeno, discreto e sempre no lugar certo. Escala com Destreza."
+  },
+  "clava_pesada": {
+    "id": "clava_pesada",
+    "nome": "Clava Pesada",
+    "tipo": "maca",
+    "dano": 12,
+    "scaling": "forca",
+    "requisitos": { "forca": 13 },
+    "descricao": "Um tronco com pregos. Simples e brutal. Escala com Força."
+  },
+  "foice_ritual": {
+    "id": "foice_ritual",
+    "nome": "Foice Ritual",
+    "tipo": "foice",
+    "dano": 8,
+    "scaling": "arcano",
+    "requisitos": { "arcano": 12 },
+    "descricao": "Usada em sacrifícios antigos. Escala com Arcano."
+  },
+  "rapieira": {
+    "id": "rapieira",
+    "nome": "Rapieira",
+    "tipo": "espada",
+    "dano": 12,
+    "scaling": "destreza",
+    "requisitos": { "destreza": 13 },
+    "descricao": "Lâmina fina para estocadas rápidas. Escala com Destreza.",
+    "preco": 65
+  },
+  "talisma_sagrado": {
+    "id": "talisma_sagrado",
+    "nome": "Talismã Sagrado",
+    "tipo": "talisma",
+    "dano": 10,
+    "scaling": "fe",
+    "requisitos": { "fe": 13 },
+    "descricao": "Relíquia que canaliza a fe do portador. Escala com Fé.",
+    "preco": 60
+  },
+  "chicote_espinhos": {
+    "id": "chicote_espinhos",
+    "nome": "Chicote de Espinhos",
+    "tipo": "chicote",
+    "dano": 12,
+    "scaling": "arcano",
+    "requisitos": { "arcano": 14 },
+    "descricao": "Cada golpe faz sangrar. Escala com Arcano.",
+    "preco": 80
+  },
+  "cajado_estelar": {
+    "id": "cajado_estelar",
+    "nome": "Cajado Estelar",
+    "tipo": "cajado",
+    "dano": 14,
+    "scaling": "inteligencia",
+    "requisitos": { "inteligencia": 16 },
+    "descricao": "Brilha com a luz de estrelas mortas. Escala com Inteligência.",
+    "preco": 100
+  },
+  "martelo_divino": {
+    "id": "martelo_divino",
+    "nome": "Martelo Divino",
+    "tipo": "martelo",
+    "dano": 15,
+    "scaling": "fe",
+    "requisitos": { "fe": 16 },
+    "descricao": "Forjado em um templo esquecido. Escala com Fé.",
+    "preco": 110
+  },
+  "nodachi": {
+    "id": "nodachi",
+    "nome": "Nodachi",
+    "tipo": "katana",
+    "dano": 15,
+    "scaling": "destreza",
+    "requisitos": { "destreza": 16 },
+    "descricao": "Katana longa que exige mãos rápidas. Escala com Destreza.",
+    "preco": 110
+  },
+  "montante": {
+    "id": "montante",
+    "nome": "Montante",
+    "tipo": "espada_grande",
+    "dano": 17,
+    "scaling": "forca",
+    "requisitos": { "forca": 18 },
+    "descricao": "Espada enorme. Quem a ergue, esmaga. Escala com Força.",
+    "preco": 120
   }
 }

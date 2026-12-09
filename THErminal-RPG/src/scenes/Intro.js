@@ -1,6 +1,7 @@
 const Utils = require('../utils/Utils');
 const { criarPersonagem } = require('../services/PersonagemFactory');
 const classes = require('../data/classes.json');
+const armas = require('../data/armas.json');
 const historia = require('../data/historia.json');
 
 const TITULO =
@@ -42,7 +43,7 @@ function executar() {
   console.log('');
   Utils.separador('─');
   console.log('  Classe:     ' + classe.nome);
-  console.log('  Arma:       ' + classe.armaInicial.replace(/_/g, ' '));
+  console.log('  Arma:       ' + armas[classe.armaInicial].nome);
   console.log('  Habilidade: ' + classe.habilidade.nome + ' — ' + classe.habilidade.descricao);
   Utils.separador('─');
   Utils.enter('\nSua jornada comeca. [Enter]');

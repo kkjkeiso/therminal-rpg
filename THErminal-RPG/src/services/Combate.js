@@ -41,6 +41,9 @@ class Combate {
             console.log('  >> ' + personagem.habilidade.nome + '!');
             console.log('     Recuperou ' + resultado.cura + ' de vida!');
           }
+          if (resultado.dano && resultado.cura) {
+            console.log('     Recuperou ' + resultado.cura + ' de vida!');
+          }
         }
 
       } else if (acao === 'fugir') {

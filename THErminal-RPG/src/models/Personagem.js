@@ -82,7 +82,33 @@ class Personagem {
       }
     }
 
+    if (hab.tipo === 'cura') {
+      const escala = this.atributos[hab.scaling] || 0;
+      const valor = Math.floor(hab.cura + escala * 1.2);
+      const curado = Math.min(valor, this.vidaMax - this.vidaAtual);
+      this.vidaAtual += curado;
+      return { sucesso: true, cura: curado };
+    }
+
+    if (hab.tipo === 'drenar') {
+      const escala = this.atributos[hab.scaling] || 0;
+      const dano = Math.max(Math.floor(hab.bonus_dano + escala * 0.6) - (alvo.defesa || 0), 1);
+      alvo.receberDano(dano);
+      const curado = Math.min(Math.floor(dano * hab.percentual_cura), this.vidaMax - this.vidaAtual);
+      this.vidaAtual += curado;
+      return { sucesso: true, dano, cura: curado };
+    }
+
     return { sucesso: false, motivo: 'tipo_desconhecido' };
+  }
+
+  atendeRequisitos(arma) {
+    return Object.entries(arma.requisitos || {})
+      .every(([atributo, minimo]) => (this.atributos[atributo] || 0) >= minimo);
+  }
+
+  possuiArma(armaId) {
+    return this.inventario.some(i => i.id === armaId);
   }
 
   adicionarItem(itemData) {

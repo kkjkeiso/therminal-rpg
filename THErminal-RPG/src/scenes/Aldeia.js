@@ -2,6 +2,7 @@ const Utils = require('../utils/Utils');
 const SalvarJogo = require('../services/SalvarJogo');
 const historia = require('../data/historia.json');
 const itensData = require('../data/itens.json');
+const armasData = require('../data/armas.json');
 
 const ITENS_LOJA = [
   { id: 'pocao_vida',       preco: 15 },
@@ -80,6 +81,11 @@ function executar(personagem, estadoJogo) {
   }
 }
 
+const SIGLAS = {
+  vigor: 'VIG', mente: 'MEN', vitalidade: 'VIT', forca: 'FOR',
+  destreza: 'DES', inteligencia: 'INT', fe: 'FE', arcano: 'ARC'
+};
+
 function _executarLoja(personagem) {
   while (true) {
     Utils.limparTela();
@@ -87,11 +93,25 @@ function _executarLoja(personagem) {
     console.log('  Suas moedas: ' + personagem.moedas);
     Utils.separador('─');
 
+    const escolha = Utils.menu('O que deseja ver?', ['Consumiveis', 'Armas', 'Sair da loja']);
+    if (escolha === 1) _lojaConsumiveis(personagem);
+    else if (escolha === 2) _lojaArmas(personagem);
+    else break;
+  }
+}
+
+function _lojaConsumiveis(personagem) {
+  while (true) {
+    Utils.limparTela();
+    Utils.cabecalho('LOJA  —  CONSUMIVEIS');
+    console.log('  Suas moedas: ' + personagem.moedas);
+    Utils.separador('─');
+
     const labels = ITENS_LOJA.map(entrada => {
       const item = itensData[entrada.id];
       return item.nome + '  (' + entrada.preco + ' moedas)  —  ' + item.descricao;
     });
-    labels.push('Sair da loja');
+    labels.push('<- Voltar');
 
     const escolha = Utils.menu('Itens disponiveis:', labels) - 1;
     if (escolha === ITENS_LOJA.length) break;
@@ -107,6 +127,68 @@ function _executarLoja(personagem) {
       console.log('\nMoedas insuficientes. Voce tem ' + personagem.moedas + ' moedas.');
     }
     Utils.enter();
+  }
+}
+
+function _lojaArmas(personagem) {
+  const armasLoja = Object.values(armasData)
+    .filter(arma => arma.preco)
+    .sort((a, b) => a.preco - b.preco);
+
+  while (true) {
+    Utils.limparTela();
+    Utils.cabecalho('LOJA  —  ARMAS');
+    console.log('  Suas moedas: ' + personagem.moedas);
+    Utils.separador('─');
+
+    const labels = armasLoja.map(arma => {
+      const requisitos = Object.entries(arma.requisitos)
+        .map(([atributo, minimo]) => SIGLAS[atributo] + ' ' + minimo)
+        .join(', ');
+      const situacao = personagem.possuiArma(arma.id)
+        ? '  [JA POSSUI]'
+        : personagem.atendeRequisitos(arma) ? '' : '  [REQUISITOS NAO ATENDIDOS]';
+      return arma.nome + '  (' + arma.preco + ' moedas)  —  dano ' + arma.dano +
+             ', escala ' + SIGLAS[arma.scaling] + ', req. ' + requisitos + situacao;
+    });
+    labels.push('<- Voltar');
+
+    const escolha = Utils.menu('Armas disponiveis:', labels) - 1;
+    if (escolha === armasLoja.length) break;
+
+    _comprarArma(personagem, armasLoja[escolha]);
+    Utils.enter();
+  }
+}
+
+function _comprarArma(personagem, arma) {
+  console.log('\n  ' + arma.descricao);
+
+  if (personagem.possuiArma(arma.id)) {
+    console.log('  Voce ja possui ' + arma.nome + '.');
+    return;
+  }
+  if (!personagem.atendeRequisitos(arma)) {
+    console.log('  Voce ainda nao tem atributos para empunhar ' + arma.nome + '.');
+    return;
+  }
+  if (personagem.moedas < arma.preco) {
+    console.log('  Moedas insuficientes. Voce tem ' + personagem.moedas + ' moedas.');
+    return;
+  }
+
+  personagem.moedas -= arma.preco;
+  console.log('  Comprado: ' + arma.nome + '! Moedas restantes: ' + personagem.moedas);
+
+  if (personagem.armaEquipada) {
+    console.log('  Arma atual: ' + personagem.armaEquipada.nome + ' [' + personagem.calcularAtaque() + ' dano]');
+  }
+  if (Utils.confirmar('  Deseja equipar ' + arma.nome + '?')) {
+    personagem.equiparArma(Object.assign({}, arma));
+    console.log('  ' + arma.nome + ' equipado! Ataque atual: ' + personagem.calcularAtaque());
+  } else {
+    personagem.adicionarItem(arma);
+    console.log('  ' + arma.nome + ' guardado no inventario.');
   }
 }
 

@@ -74,11 +74,175 @@
     "manaBase": 50,
     "habilidade": {
       "nome": "Sorte do Mendigo",
-      "descricao": "Invoca a sorte dos desesperados: 50% cura 20 de vida, 50% causa dano critico dobrado.",
+      "descricao": "Invoca a sorte dos desesperados: 50% cura 20 de vida, 50% causa dano crítico dobrado.",
       "custo_mana": 8,
       "tipo": "sorte",
       "cura": 20,
       "bonus_dano": 16
+    }
+  },
+  "cavaleiro": {
+    "id": "cavaleiro",
+    "nome": "Cavaleiro",
+    "descricao": "Guerreiro de armadura pesada. Muita vida e defesa, golpes firmes.",
+    "nivelInicial": 1,
+    "atributos": {
+      "vigor": 15,
+      "mente": 9,
+      "vitalidade": 15,
+      "forca": 13,
+      "destreza": 11,
+      "inteligencia": 8,
+      "fe": 9,
+      "arcano": 7
+    },
+    "armaInicial": "espada_longa",
+    "vidaBase": 130,
+    "manaBase": 30,
+    "habilidade": {
+      "nome": "Investida Blindada",
+      "descricao": "Avança com todo o peso da armadura, ignorando 4 de defesa do alvo.",
+      "custo_mana": 10,
+      "tipo": "ataque_especial",
+      "bonus_dano": 7,
+      "ignorar_defesa": 4
+    }
+  },
+  "ronin": {
+    "id": "ronin",
+    "nome": "Ronin",
+    "descricao": "Espadachim sem mestre. Rápido, preciso e mortal com a lâmina.",
+    "nivelInicial": 1,
+    "atributos": {
+      "vigor": 12,
+      "mente": 11,
+      "vitalidade": 10,
+      "forca": 11,
+      "destreza": 16,
+      "inteligencia": 9,
+      "fe": 8,
+      "arcano": 8
+    },
+    "armaInicial": "katana",
+    "vidaBase": 100,
+    "manaBase": 40,
+    "habilidade": {
+      "nome": "Corte Relâmpago",
+      "descricao": "Saque instantâneo da lâmina. Escala com Destreza e tem 40% de chance de crítico.",
+      "custo_mana": 12,
+      "tipo": "magia_dano",
+      "bonus_dano": 8,
+      "scaling": "destreza",
+      "critico_chance": 0.4
+    }
+  },
+  "clerigo": {
+    "id": "clerigo",
+    "nome": "Clérigo",
+    "descricao": "Devoto de uma fé antiga. Cura as próprias feridas e pune com luz.",
+    "nivelInicial": 1,
+    "atributos": {
+      "vigor": 11,
+      "mente": 14,
+      "vitalidade": 10,
+      "forca": 10,
+      "destreza": 9,
+      "inteligencia": 8,
+      "fe": 16,
+      "arcano": 7
+    },
+    "armaInicial": "maca_sagrada",
+    "vidaBase": 100,
+    "manaBase": 70,
+    "habilidade": {
+      "nome": "Prece de Cura",
+      "descricao": "Recupera vida com base na Fé.",
+      "custo_mana": 15,
+      "tipo": "cura",
+      "cura": 20,
+      "scaling": "fe"
+    }
+  },
+  "ladino": {
+    "id": "ladino",
+    "nome": "Ladino",
+    "descricao": "Ladrão das sombras. Ataca pontos fracos e ignora armaduras.",
+    "nivelInicial": 1,
+    "atributos": {
+      "vigor": 10,
+      "mente": 10,
+      "vitalidade": 9,
+      "forca": 9,
+      "destreza": 15,
+      "inteligencia": 10,
+      "fe": 8,
+      "arcano": 13
+    },
+    "armaInicial": "punhal_ladrao",
+    "vidaBase": 90,
+    "manaBase": 45,
+    "habilidade": {
+      "nome": "Golpe nas Costas",
+      "descricao": "Ataque traiçoeiro que ignora 8 de defesa do alvo.",
+      "custo_mana": 9,
+      "tipo": "ataque_especial",
+      "bonus_dano": 6,
+      "ignorar_defesa": 8
+    }
+  },
+  "barbaro": {
+    "id": "barbaro",
+    "nome": "Bárbaro",
+    "descricao": "Selvagem das terras geladas. Força descomunal, pouca disciplina.",
+    "nivelInicial": 1,
+    "atributos": {
+      "vigor": 14,
+      "mente": 7,
+      "vitalidade": 13,
+      "forca": 17,
+      "destreza": 10,
+      "inteligencia": 6,
+      "fe": 7,
+      "arcano": 8
+    },
+    "armaInicial": "clava_pesada",
+    "vidaBase": 125,
+    "manaBase": 25,
+    "habilidade": {
+      "nome": "Fúria Selvagem",
+      "descricao": "Explosão de raiva que causa dano massivo.",
+      "custo_mana": 12,
+      "tipo": "ataque_especial",
+      "bonus_dano": 14,
+      "ignorar_defesa": 0
+    }
+  },
+  "ocultista": {
+    "id": "ocultista",
+    "nome": "Ocultista",
+    "descricao": "Estudioso de ritos proibidos. Rouba a vida dos inimigos com sangue.",
+    "nivelInicial": 1,
+    "atributos": {
+      "vigor": 10,
+      "mente": 13,
+      "vitalidade": 9,
+      "forca": 8,
+      "destreza": 11,
+      "inteligencia": 11,
+      "fe": 7,
+      "arcano": 16
+    },
+    "armaInicial": "foice_ritual",
+    "vidaBase": 90,
+    "manaBase": 65,
+    "habilidade": {
+      "nome": "Ritual de Sangue",
+      "descricao": "Causa dano com base em Arcano e cura metade do dano causado.",
+      "custo_mana": 16,
+      "tipo": "drenar",
+      "bonus_dano": 10,
+      "scaling": "arcano",
+      "percentual_cura": 0.5
     }
   }
 }
