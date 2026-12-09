@@ -1,0 +1,8 @@
+[
+  "No {dia}o dia de jornada, enquanto {nome} avancava {na_area}, um vulto surgiu das sombras. Era {artigo_inimigo} {inimigo_nome}, com {artigo_arma} {arma_inimigo_nome}. Sem aviso, atacou.",
+  "{nome} parou ao sentir que estava sendo observado. Tarde demais: {artigo_inimigo} {inimigo_nome} ja vinha em sua direcao com {artigo_arma} {arma_inimigo_nome}.",
+  "O caminho {da_area} se estreitou. No fim dele, {artigo_inimigo} {inimigo_nome} esperava por {nome}, erguendo {artigo_arma} {arma_inimigo_nome}.",
+  "Enquanto {nome} recuperava o folego, algo se moveu ao lado. {artigo_inimigo_cap} {inimigo_nome}! Nao havia como evitar a luta.",
+  "As marcas no chao {da_area} eram recentes. {nome} seguiu o rastro ate dar de cara com {artigo_inimigo} {inimigo_nome}, que avancou com {artigo_arma} {arma_inimigo_nome}.",
+  "Um silencio pesado caiu sobre {nome}. Entao, {artigo_inimigo} {inimigo_nome} saltou das sombras {da_area}, {artigo_arma} {arma_inimigo_nome} a mostra."
+]

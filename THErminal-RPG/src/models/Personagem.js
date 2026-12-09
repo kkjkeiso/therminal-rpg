@@ -23,10 +23,10 @@ class Personagem {
     if (idx === -1) this.inventario.push(arma);
   }
 
-  calcularAtaque() {
-    if (!this.armaEquipada) return 2;
-    const escala = this.atributos[this.armaEquipada.scaling] || 0;
-    return this.armaEquipada.dano + Math.floor(escala * 0.5);
+  calcularAtaque(arma = this.armaEquipada) {
+    if (!arma) return 2;
+    const escala = this.atributos[arma.scaling] || 0;
+    return arma.dano + Math.floor(escala * 0.5);
   }
 
   atacar(alvo) {

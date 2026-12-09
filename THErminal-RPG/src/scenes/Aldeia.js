@@ -3,6 +3,11 @@ const SalvarJogo = require('../services/SalvarJogo');
 const historia = require('../data/historia.json');
 const itensData = require('../data/itens.json');
 const armasData = require('../data/armas.json');
+const areasData = require('../data/areas.json');
+const Rota = require('../services/Rota');
+const Fogueira = require('./Fogueira');
+
+const { SIGLAS } = Fogueira;
 
 const ITENS_LOJA = [
   { id: 'pocao_vida',       preco: 15 },
@@ -31,15 +36,13 @@ function executar(personagem, estadoJogo) {
     const opcoes = [];
     const acoes  = [];
 
-    if (!estadoJogo.areas_concluidas.includes('floresta')) {
-      opcoes.push('Explorar  ->  Floresta das Almas  [norte]');
-      acoes.push('floresta');
-    } else if (!estadoJogo.areas_concluidas.includes('ruinas')) {
-      opcoes.push('Explorar  ->  Ruinas de Ardenmoor  [leste]');
-      acoes.push('ruinas');
-    } else if (!estadoJogo.areas_concluidas.includes('torre')) {
-      opcoes.push('Explorar  ->  Torre do Sangue  [MISSAO FINAL]');
-      acoes.push('torre');
+    const proxima = Rota.proxima(estadoJogo);
+    if (proxima) {
+      const area = areasData[proxima];
+      const etapa = estadoJogo.areas_concluidas.length + 1;
+      const marcador = area.final ? 'MISSAO FINAL' : 'etapa ' + etapa + '/' + (estadoJogo.rota.length - 1);
+      opcoes.push('Explorar  ->  ' + area.nome + '  [' + marcador + ']');
+      acoes.push(proxima);
     } else {
       opcoes.push('[A aventura chegou ao fim]');
       acoes.push('fim');
@@ -49,6 +52,8 @@ function executar(personagem, estadoJogo) {
     acoes.push('descansar');
     opcoes.push('Loja do Mercador Velho');
     acoes.push('loja');
+    opcoes.push('Trocar arma');
+    acoes.push('trocar_arma');
     opcoes.push('Ver status completo do personagem');
     acoes.push('status');
     opcoes.push('Salvar jogo');
@@ -67,6 +72,9 @@ function executar(personagem, estadoJogo) {
     } else if (acao === 'loja') {
       _executarLoja(personagem);
 
+    } else if (acao === 'trocar_arma') {
+      Fogueira.trocarArma(personagem);
+
     } else if (acao === 'status') {
       console.log(personagem.status());
       Utils.enter();
@@ -80,11 +88,6 @@ function executar(personagem, estadoJogo) {
     }
   }
 }
-
-const SIGLAS = {
-  vigor: 'VIG', mente: 'MEN', vitalidade: 'VIT', forca: 'FOR',
-  destreza: 'DES', inteligencia: 'INT', fe: 'FE', arcano: 'ARC'
-};
 
 function _executarLoja(personagem) {
   while (true) {

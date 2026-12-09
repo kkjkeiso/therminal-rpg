@@ -16,6 +16,7 @@ class SalvarJogo {
       dia: estadoJogo.dia,
       area_atual: estadoJogo.area_atual,
       areas_concluidas: estadoJogo.areas_concluidas,
+      rota: estadoJogo.rota,
       flags: estadoJogo.flags
     };
     fs.writeFileSync(SAVE_PATH, JSON.stringify(dados, null, 2));

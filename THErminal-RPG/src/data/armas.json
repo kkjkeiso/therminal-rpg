@@ -206,5 +206,50 @@
     "requisitos": { "forca": 18 },
     "descricao": "Espada enorme. Quem a ergue, esmaga. Escala com Força.",
     "preco": 120
+  },
+  "foice_carmesim": {
+    "id": "foice_carmesim",
+    "nome": "Foice Carmesim",
+    "tipo": "foice",
+    "dano": 14,
+    "scaling": "arcano",
+    "requisitos": { "arcano": 15 },
+    "descricao": "Arrancada da Mãe do Lodo. Ainda pinga vermelho. Escala com Arcano."
+  },
+  "lamina_gelida": {
+    "id": "lamina_gelida",
+    "nome": "Lâmina Gélida",
+    "tipo": "katana",
+    "dano": 14,
+    "scaling": "destreza",
+    "requisitos": { "destreza": 15 },
+    "descricao": "Lâmina do Jarl Congelado. Nunca derrete. Escala com Destreza."
+  },
+  "cajado_lunar": {
+    "id": "cajado_lunar",
+    "nome": "Cajado Lunar",
+    "tipo": "cajado",
+    "dano": 15,
+    "scaling": "inteligencia",
+    "requisitos": { "inteligencia": 15 },
+    "descricao": "Relíquia da Reitora Afogada. Brilha como a lua cheia. Escala com Inteligência."
+  },
+  "martelo_magma": {
+    "id": "martelo_magma",
+    "nome": "Martelo de Magma",
+    "tipo": "martelo",
+    "dano": 16,
+    "scaling": "forca",
+    "requisitos": { "forca": 16 },
+    "descricao": "Ainda quente do coração do vulcão. Escala com Força."
+  },
+  "sino_sepulcral": {
+    "id": "sino_sepulcral",
+    "nome": "Sino Sepulcral",
+    "tipo": "talisma",
+    "dano": 14,
+    "scaling": "fe",
+    "requisitos": { "fe": 15 },
+    "descricao": "Badalo do Rei Sem Túmulo. Seu som acalma os mortos. Escala com Fé."
   }
 }

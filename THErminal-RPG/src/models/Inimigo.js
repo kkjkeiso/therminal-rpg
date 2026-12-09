@@ -21,6 +21,35 @@ class Inimigo {
     this.e_boss = dados.e_boss || false;
   }
 
+  static criar(dados, etapa = 0, elite = false) {
+    const d = Object.assign({}, dados);
+
+    if (!d.nivel_fixo && etapa > 0) {
+      d.vida = Math.round(d.vida * (1 + 0.2 * etapa));
+      d.dano_base = Math.round(d.dano_base * (1 + 0.12 * etapa));
+      d.dano_drenar = Math.round((d.dano_drenar || 0) * (1 + 0.12 * etapa));
+      d.cura_drenar = Math.round((d.cura_drenar || 0) * (1 + 0.12 * etapa));
+      d.defesa += Math.floor(etapa / 2);
+      d.exp = Math.round(d.exp * (1 + 0.5 * etapa));
+      d.moedas_min = Math.round(d.moedas_min * (1 + 0.4 * etapa));
+      d.moedas_max = Math.round(d.moedas_max * (1 + 0.4 * etapa));
+    }
+
+    if (elite) {
+      d.nome += ' de Elite';
+      d.vida = Math.round(d.vida * 1.4);
+      d.dano_base = Math.round(d.dano_base * 1.2);
+      d.exp = Math.round(d.exp * 1.6);
+      d.moedas_min = Math.round(d.moedas_min * 1.6);
+      d.moedas_max = Math.round(d.moedas_max * 1.6);
+      if (d.drop_item) d.drop_chance = Math.min(d.drop_chance + 25, 100);
+    }
+
+    const inimigo = new Inimigo(d);
+    inimigo.elite = elite;
+    return inimigo;
+  }
+
   estaVivo() {
     return this.vidaAtual > 0;
   }

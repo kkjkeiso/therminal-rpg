@@ -70,6 +70,23 @@ class Utils {
     return '[' + '█'.repeat(cheias) + '░'.repeat(largura - cheias) + '] ' + atual + '/' + max;
   }
 
+  static aleatorio(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+  }
+
+  static sortear(lista) {
+    return lista[Math.floor(Math.random() * lista.length)];
+  }
+
+  static embaralhar(lista) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+  }
+
   static cabecalho(texto) {
     Utils.separador('═');
     const pad = Math.max(0, Math.floor((56 - texto.length) / 2));

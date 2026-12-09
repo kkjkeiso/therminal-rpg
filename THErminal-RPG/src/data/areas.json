@@ -1,0 +1,133 @@
+{
+  "floresta": {
+    "id": "floresta",
+    "nome": "Floresta das Almas",
+    "na_area": "na Floresta das Almas",
+    "da_area": "da Floresta das Almas",
+    "intro": "A Floresta das Almas se estende ao norte de Crestmoor.\nDizem que o Vampiro Ancestral dormia la por seculos antes de ser despertado.\nAs arvores parecem sussurrar nomes. O chao range mesmo sem vento.\nCoisas se movem entre os troncos.",
+    "inimigos": [
+      "bandido",
+      "lobo_sombrio",
+      "aranha_tecela"
+    ],
+    "chefe": "lorde_floresta",
+    "titulo_chefe": "CHEFE DA FLORESTA",
+    "texto_chefe": "Uma pressao estranha enche o ar.\nAs arvores recuam como se tivessem medo.\nDo centro da floresta, ele emerge — o Lorde da Floresta.\nSeu corpo e uma mistura de carne e madeira, galhos saindo de onde deveriam haver ossos.\nEle nao fala. Apenas avanca.",
+    "vitoria": "Com a queda do Lorde da Floresta, a nevoa entre as arvores comeca a dissipar.\nOs sussurros param.\nA floresta, por ora, esta quieta."
+  },
+  "ruinas": {
+    "id": "ruinas",
+    "nome": "Ruinas de Ardenmoor",
+    "na_area": "nas Ruinas de Ardenmoor",
+    "da_area": "das Ruinas de Ardenmoor",
+    "intro": "As Ruinas de Ardenmoor sao os restos de uma cidade que tentou deter o vampiro uma vez.\nFalharam. Agora so restam pedras, magia residual\ne guardioes que ainda obedecem a ordens milenares.",
+    "inimigos": [
+      "esqueleto_armado",
+      "golem_pedra",
+      "espectro_errante"
+    ],
+    "chefe": "guardiao_ruinas",
+    "titulo_chefe": "GUARDIAO DAS RUINAS",
+    "texto_chefe": "O chao range. As pedras vibram.\nDas profundezas das ruinas, o Guardiao desperta de seu sono milenar.\nFoi selado aqui para proteger algo — e voce esta no caminho.\nSeus olhos nao tem pupilas. Apenas luz branca e fria.",
+    "vitoria": "O Guardiao desaba, e com ele, as ultimas defesas das ruinas.\nEntre os escombros, voce encontra um fragmento de mapa\nmarcado com o simbolo da Torre do Sangue."
+  },
+  "pantano": {
+    "id": "pantano",
+    "nome": "Pantano Escarlate",
+    "na_area": "no Pantano Escarlate",
+    "da_area": "do Pantano Escarlate",
+    "intro": "O Pantano Escarlate nao tem agua — tem lodo vermelho, quente e espesso.\nO cheiro de podridao gruda na garganta.\nCada passo afunda um pouco mais. Cada respiracao custa um pouco mais.",
+    "inimigos": [
+      "sanguessuga_gigante",
+      "cao_podre",
+      "bruxa_pantano"
+    ],
+    "chefe": "mae_lodo",
+    "titulo_chefe": "A MAE DO LODO",
+    "texto_chefe": "O lodo borbulha e se ergue como uma onda.\nDo centro, uma criatura enorme se forma — bracos de lama, olhos de carne viva.\nA Mae do Lodo protege suas crias. E voce matou muitas delas.",
+    "vitoria": "A Mae do Lodo se desfaz em uma poca vermelha e imovel.\nPela primeira vez, o pantano fica em silencio."
+  },
+  "picos": {
+    "id": "picos",
+    "nome": "Picos Congelados",
+    "na_area": "nos Picos Congelados",
+    "da_area": "dos Picos Congelados",
+    "intro": "O vento nos Picos Congelados corta como lamina.\nA neve cobre corpos de viajantes que nunca chegaram ao topo.\nAlguns deles ainda caminham.",
+    "inimigos": [
+      "lobo_gelo",
+      "troll_neve",
+      "andarilho_congelado"
+    ],
+    "chefe": "jarl_congelado",
+    "titulo_chefe": "O JARL CONGELADO",
+    "texto_chefe": "No topo da montanha, um trono de gelo.\nSentado nele, um rei de barba branca e olhos azuis sem vida.\nO Jarl Congelado se levanta, arrastando um machado do tamanho de um homem.",
+    "vitoria": "O Jarl cai de joelhos e se parte como uma estatua de gelo.\nA nevasca para. La de cima, voce ve a Torre do Sangue no horizonte."
+  },
+  "academia": {
+    "id": "academia",
+    "nome": "Academia Submersa",
+    "na_area": "na Academia Submersa",
+    "da_area": "da Academia Submersa",
+    "intro": "A Academia Submersa afundou em um lago ha seculos.\nSeus corredores ainda brilham com runas azuis,\ne os estudantes nunca pararam de estudar — mesmo depois de mortos.",
+    "inimigos": [
+      "aprendiz_feiticeiro",
+      "estatua_viva",
+      "sentinela_cristal"
+    ],
+    "chefe": "reitora_afogada",
+    "titulo_chefe": "A REITORA AFOGADA",
+    "texto_chefe": "No salao principal, livros flutuam em circulo.\nNo centro, a Reitora Afogada abre os olhos, agua escorrendo da boca.\n'A aula ainda nao acabou', ela sussurra.",
+    "vitoria": "A Reitora se dissolve em espuma.\nAs runas das paredes se apagam uma a uma. A academia finalmente dorme."
+  },
+  "cratera": {
+    "id": "cratera",
+    "nome": "Cratera Ardente",
+    "na_area": "na Cratera Ardente",
+    "da_area": "da Cratera Ardente",
+    "intro": "A Cratera Ardente e o coracao de um vulcao adormecido.\nRios de magma iluminam o caminho, e o ar queima os pulmoes.\nUm culto antigo ainda adora as chamas aqui.",
+    "inimigos": [
+      "salamandra_fogo",
+      "cultista_chamas",
+      "servo_magma"
+    ],
+    "chefe": "senhor_brasa",
+    "titulo_chefe": "O SENHOR DA BRASA",
+    "texto_chefe": "O magma se abre e algo sobe de dentro dele.\nUm gigante de rocha incandescente, coroado de fogo.\nO Senhor da Brasa ergue o martelo, e o chao inteiro treme.",
+    "vitoria": "O Senhor da Brasa esfria ate virar pedra negra.\nO culto foge. As chamas da cratera perdem a forca."
+  },
+  "catacumbas": {
+    "id": "catacumbas",
+    "nome": "Catacumbas Esquecidas",
+    "na_area": "nas Catacumbas Esquecidas",
+    "da_area": "das Catacumbas Esquecidas",
+    "intro": "Embaixo de Crestmoor existem tuneis que ninguem lembra de ter cavado.\nAs Catacumbas Esquecidas guardam milhares de ossos —\ne nem todos estao em paz.",
+    "inimigos": [
+      "carnical",
+      "sacerdote_ossos",
+      "cavaleiro_esqueleto"
+    ],
+    "chefe": "rei_sem_tumulo",
+    "titulo_chefe": "O REI SEM TUMULO",
+    "texto_chefe": "No fundo das catacumbas, um sarcofago vazio.\nAo lado dele, uma figura de coroa enferrujada espera.\nO Rei Sem Tumulo nunca foi enterrado. E nao pretende ser.",
+    "vitoria": "O Rei Sem Tumulo desmorona sobre o proprio sarcofago.\nFinalmente, ele tem onde descansar."
+  },
+  "torre": {
+    "id": "torre",
+    "nome": "Torre do Sangue",
+    "na_area": "na Torre do Sangue",
+    "da_area": "da Torre do Sangue",
+    "final": true,
+    "intro": "A Torre do Sangue se ergue no centro de tudo,\nvista de qualquer ponto da regiao como uma cicatriz no horizonte.\nE la que o Vampiro Ancestral esta reconstituindo seu poder.\nSe voce nao o detiver aqui, nao havera amanha para Crestmoor.",
+    "inimigos": [
+      "servente_vampiro",
+      "cavaleiro_morto"
+    ],
+    "chefe": "vampiro_ancestral",
+    "titulo_chefe": "O VAMPIRO ANCESTRAL",
+    "texto_chefe": "Ele esta te esperando.\nO Vampiro Ancestral sentado em um trono de ossos, como se soubesse que voce viria.\n'Voce e corajoso', diz ele, levantando devagar.\n'Ou idiota. Nao faz diferenca.'\nEntao ele ataca.",
+    "vitoria": "O Vampiro Ancestral cai.\nSua forma se dissolve em fumaca negra, as chamas vermelhas dos olhos se apagam.\nA nevoa sobre Crestmoor comeca a dissipar lentamente.\nPela primeira vez em dias, o ceu esta limpo.\n\nVoce conseguiu.",
+    "vitoria_por_flag": {
+      "fingiu_aceitar": "O Vampiro Ancestral cai — enganado pela propria arrogancia.\nVoce usou o tempo que ganhou para encontrar sua fraqueza e atacar no momento certo.\nEnquanto a nevoa some, voce percebe que a vitoria tem um gosto diferente\nquando conquistada pela astucia."
+    }
+  }
+}

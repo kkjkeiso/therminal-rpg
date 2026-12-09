@@ -50,27 +50,37 @@ node main.js
 
 ## Funcionalidades
 
-- **3 classes jogáveis** com atributos, armas e habilidades únicas
+- **9 classes jogáveis** com atributos, armas e habilidades únicas (dano, crítico, cura e roubo de vida)
 - **Sistema de scaling de atributos** — o dano da arma escala com o atributo correto da classe
 - **Habilidade especial** por classe com custo de mana
 - **Combate por turnos** com opções de atacar, usar habilidade, usar item e fugir
 - **Crítico** — Bola de Fogo do Mago tem 30% de chance de causar 1,5× de dano
 - **Level up** com escolha manual de atributo para aumentar
-- **Inventário e loja** na aldeia hub
+- **Inventário e loja** na aldeia hub, com poções e armas (a loja confere os requisitos de atributo)
+- **7 áreas** — a cada jogatina, 4 delas são sorteadas em ordem aleatória antes da Torre do Sangue
+- **Dificuldade justa por etapa** — os inimigos escalam pela posição da área na rota, não pelo mapa
+- **Encontros variáveis** — quantidade, inimigos, inimigos de Elite e eventos especiais mudam a cada partida
+- **Fogueiras** nos mapas para descansar, usar itens e trocar de arma (sempre há uma antes do chefe)
 - **Eventos com narrativa em template** prontos para integração futura com IA
 - **Sistema de save/load** em arquivo JSON local
 - **2 finais** diferentes dependendo de escolhas feitas durante a jornada
-- **Sem fuga possível** no confronto final contra o Vampiro Ancestral
+- **Sem fuga possível** contra os chefes
 
 ---
 
 ## Classes
 
-| Classe    | VIG | FOR | INT | Arma Inicial       | Habilidade          |
-|-----------|-----|-----|-----|--------------------|---------------------|
-| Guerreiro | 14  | 16  | 7   | Espada de Ferro    | Golpe Devastador    |
-| Mago      | 9   | 8   | 16  | Cajado Comum       | Bola de Fogo (crit) |
-| Vagabundo | 10  | 11  | 10  | Faca Enferrujada   | Sorte do Mendigo    |
+| Classe    | VIG | FOR | DES | INT | FÉ  | ARC | Arma Inicial       | Habilidade          |
+|-----------|-----|-----|-----|-----|-----|-----|--------------------|---------------------|
+| Guerreiro | 14  | 16  | 10  | 7   | 8   | 7   | Espada de Ferro    | Golpe Devastador    |
+| Mago      | 9   | 8   | 12  | 16  | 7   | 9   | Cajado Comum       | Bola de Fogo        |
+| Vagabundo | 10  | 11  | 13  | 10  | 10  | 12  | Faca Enferrujada   | Sorte do Mendigo    |
+| Cavaleiro | 15  | 13  | 11  | 8   | 9   | 7   | Espada Longa       | Investida Blindada  |
+| Ronin     | 12  | 11  | 16  | 9   | 8   | 8   | Katana             | Corte Relâmpago     |
+| Clérigo   | 11  | 10  | 9   | 8   | 16  | 7   | Maça Sagrada       | Prece de Cura       |
+| Ladino    | 10  | 9   | 15  | 10  | 8   | 13  | Punhal de Ladrão   | Golpe nas Costas    |
+| Bárbaro   | 14  | 17  | 10  | 6   | 7   | 8   | Clava Pesada       | Fúria Selvagem      |
+| Ocultista | 10  | 8   | 11  | 11  | 7   | 16  | Foice Ritual       | Ritual de Sangue    |
 
 ---
 
@@ -86,8 +96,10 @@ THErminal-RPG/
 │   │   ├── armas.json             # Todas as armas com dano base e atributo de scaling
 │   │   ├── inimigos.json          # Bestiário completo com drops, EXP e habilidades especiais
 │   │   ├── itens.json             # Itens consumíveis (poções) com efeitos e preços
-│   │   ├── eventos.json           # Eventos genéricos com templates de variáveis {nome}, {area}, etc.
-│   │   └── historia.json          # Textos narrativos de cada cena e boss
+│   │   ├── areas.json             # Mapas: textos, inimigos e chefe de cada área
+│   │   ├── eventos.json           # Eventos especiais (fogueira, mercador, baú, altar...) com templates
+│   │   ├── encontros.json         # Narrativas genéricas de combate, usadas por qualquer inimigo
+│   │   └── historia.json          # Textos de abertura, aldeia, game over e créditos
 │   │
 │   ├── models/                    # Classes de domínio (POO)
 │   │   ├── Personagem.js          # Jogador: atributos, combate, habilidade, inventário, level up
@@ -97,14 +109,14 @@ THErminal-RPG/
 │   │   ├── PersonagemFactory.js   # Cria e reconstrói personagens (incluindo carregamento de save)
 │   │   ├── Combate.js             # Motor de combate por turnos com menu de ações
 │   │   ├── EventoEngine.js        # Sorteia eventos, preenche templates e executa consequências
+│   │   ├── Rota.js                # Sorteia a ordem das áreas de cada jogatina
 │   │   └── SalvarJogo.js          # Serialização e deserialização do estado em save.json
 │   │
-│   ├── scenes/                    # Cenas do jogo (cada área é uma função executar())
+│   ├── scenes/                    # Cenas do jogo
 │   │   ├── Intro.js               # Tela de título, narrativa de abertura e seleção de classe
 │   │   ├── Aldeia.js              # Hub: descanso, loja, status, salvar e escolha de área
-│   │   ├── Floresta.js            # Área 1: encontros aleatórios + boss Lorde da Floresta
-│   │   ├── Ruinas.js              # Área 2: encontros aleatórios + boss Guardião das Ruínas
-│   │   └── TorreDoVampiro.js      # Área final: encontros + Vampiro Ancestral (sem fuga)
+│   │   ├── Area.js                # Roda qualquer área de areas.json: encontros, fogueira e chefe
+│   │   └── Fogueira.js            # Descansar, usar itens e trocar arma
 │   │
 │   └── utils/
 │       └── Utils.js               # Input, sleep síncrono, typewriter, barras de progresso, menus
@@ -121,7 +133,7 @@ Os eventos do jogo usam **templates com variáveis** entre chaves:
 
 ```json
 {
-  "template_narrativo": "No {dia}o dia, enquanto {nome} avancava pela {area_nome}, um {artigo_inimigo} {inimigo_nome} empunhando {artigo_arma} {arma_inimigo_nome} bloqueou o caminho."
+  "template_narrativo": "O caminho {da_area} se estreitou. No fim dele, {artigo_inimigo} {inimigo_nome} esperava por {nome}, erguendo {artigo_arma} {arma_inimigo_nome}."
 }
 ```
 

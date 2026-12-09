@@ -1,13 +1,13 @@
 const Utils = require('./src/utils/Utils');
 const SalvarJogo = require('./src/services/SalvarJogo');
 const { criarPersonagem, carregarPersonagem } = require('./src/services/PersonagemFactory');
+const Rota = require('./src/services/Rota');
 const historia = require('./src/data/historia.json');
+const areasData = require('./src/data/areas.json');
 
-const Intro          = require('./src/scenes/Intro');
-const Aldeia         = require('./src/scenes/Aldeia');
-const Floresta       = require('./src/scenes/Floresta');
-const Ruinas         = require('./src/scenes/Ruinas');
-const TorreDoVampiro = require('./src/scenes/TorreDoVampiro');
+const Intro  = require('./src/scenes/Intro');
+const Aldeia = require('./src/scenes/Aldeia');
+const Area   = require('./src/scenes/Area');
 
 function iniciarJogo() {
   let personagem, estadoJogo;
@@ -26,6 +26,7 @@ function iniciarJogo() {
           dia: dados.dia,
           area_atual: dados.area_atual,
           areas_concluidas: dados.areas_concluidas,
+          rota: dados.rota || Rota.gerar(dados.areas_concluidas),
           flags: dados.flags
         };
         console.log('\nBem-vindo de volta, ' + personagem.nome + '!');
@@ -57,6 +58,7 @@ function _criarNovoPersonagem() {
     dia: 1,
     area_atual: 'aldeia',
     areas_concluidas: [],
+    rota: Rota.gerar(),
     flags: {}
   };
   return { personagem, estadoJogo };
@@ -76,46 +78,20 @@ function loopPrincipal(personagem, estadoJogo) {
       break;
     }
 
-    let resultado;
-
-    if (destino === 'floresta') {
-      estadoJogo.area_atual = 'floresta';
-      resultado = Floresta.executar(personagem, estadoJogo);
-      if (resultado === 'vitoria') {
-        estadoJogo.areas_concluidas.push('floresta');
-        estadoJogo.area_atual = 'aldeia';
-        estadoJogo.dia++;
-      } else {
-        _gameOver(personagem, estadoJogo);
-        break;
-      }
+    estadoJogo.area_atual = destino;
+    const resultado = Area.executar(destino, personagem, estadoJogo);
+    if (resultado !== 'vitoria') {
+      _gameOver(personagem, estadoJogo);
+      break;
     }
 
-    else if (destino === 'ruinas') {
-      estadoJogo.area_atual = 'ruinas';
-      resultado = Ruinas.executar(personagem, estadoJogo);
-      if (resultado === 'vitoria') {
-        estadoJogo.areas_concluidas.push('ruinas');
-        estadoJogo.area_atual = 'aldeia';
-        estadoJogo.dia++;
-      } else {
-        _gameOver(personagem, estadoJogo);
-        break;
-      }
+    estadoJogo.areas_concluidas.push(destino);
+    if (areasData[destino].final) {
+      _creditos();
+      break;
     }
-
-    else if (destino === 'torre') {
-      estadoJogo.area_atual = 'torre';
-      resultado = TorreDoVampiro.executar(personagem, estadoJogo);
-      if (resultado === 'vitoria') {
-        estadoJogo.areas_concluidas.push('torre');
-        _creditos();
-        break;
-      } else {
-        _gameOver(personagem, estadoJogo);
-        break;
-      }
-    }
+    estadoJogo.area_atual = 'aldeia';
+    estadoJogo.dia++;
   }
 }
 
@@ -123,7 +99,8 @@ function _gameOver(personagem, estadoJogo) {
   Utils.limparTela();
   Utils.cabecalho('FIM DE JOGO');
 
-  if (estadoJogo.area_atual === 'torre') {
+  const area = areasData[estadoJogo.area_atual];
+  if (area && area.final) {
     Utils.digitar(historia.game_over_torre);
   } else {
     Utils.digitar(historia.game_over);
@@ -132,7 +109,8 @@ function _gameOver(personagem, estadoJogo) {
   Utils.separador('─');
   console.log('  Dias sobrevividos: ' + estadoJogo.dia);
   console.log('  Nivel alcancado:   ' + personagem.nivel);
-  console.log('  Areas conquistadas: ' + (estadoJogo.areas_concluidas.join(', ') || 'nenhuma'));
+  const conquistadas = estadoJogo.areas_concluidas.map(id => areasData[id].nome);
+  console.log('  Areas conquistadas: ' + (conquistadas.join(', ') || 'nenhuma'));
   Utils.separador('─');
 
   SalvarJogo.deletar();

@@ -1,14 +1,14 @@
 const Utils = require('../utils/Utils');
 const Combate = require('./Combate');
-const Inimigo = require('../models/Inimigo');
+const Fogueira = require('../scenes/Fogueira');
 const eventosData = require('../data/eventos.json');
-const inimigosData = require('../data/inimigos.json');
+const encontrosData = require('../data/encontros.json');
 const itensData = require('../data/itens.json');
 
 class EventoEngine {
   static sortearEvento(area, eventosVistos = []) {
     const disponiveis = Object.values(eventosData).filter(e =>
-      e.areas.includes(area) && !eventosVistos.includes(e.id)
+      (e.areas.includes(area) || e.areas.includes('*')) && !eventosVistos.includes(e.id)
     );
     if (disponiveis.length === 0) return null;
 
@@ -27,11 +27,13 @@ class EventoEngine {
     });
   }
 
-  static construirContexto(personagem, estadoJogo, areaNome, inimigo = null) {
+  static construirContexto(personagem, estadoJogo, area, inimigo = null) {
     const ctx = {
       nome: personagem.nome,
       classe: personagem.nomeClasse.toLowerCase(),
-      area_nome: areaNome,
+      area_nome: area.nome,
+      na_area: area.na_area,
+      da_area: area.da_area,
       dia: estadoJogo.dia
     };
 
@@ -48,29 +50,31 @@ class EventoEngine {
     return ctx;
   }
 
-  static executar(evento, personagem, estadoJogo, areaNome) {
-    let inimigo = null;
-
-    if (evento.tipo === 'combate' && evento.inimigo_id) {
-      const dados = inimigosData[evento.inimigo_id];
-      if (!dados) throw new Error('Inimigo "' + evento.inimigo_id + '" nao encontrado.');
-      inimigo = new Inimigo(dados);
-    }
-
-    const contexto = EventoEngine.construirContexto(personagem, estadoJogo, areaNome, inimigo);
-    const narrativa = EventoEngine.preencher(evento.template_narrativo, contexto);
-
+  static narrar(template, contexto) {
     Utils.separador();
-    Utils.digitar(narrativa);
+    Utils.digitar(EventoEngine.preencher(template, contexto));
     Utils.separador();
     Utils.enter();
+  }
 
-    if (evento.tipo === 'combate') {
-      return Combate.iniciar(personagem, inimigo);
+  static combate(inimigo, personagem, estadoJogo, area) {
+    const contexto = EventoEngine.construirContexto(personagem, estadoJogo, area, inimigo);
+    EventoEngine.narrar(Utils.sortear(encontrosData), contexto);
+    if (inimigo.elite) {
+      console.log('  !! Este inimigo parece mais forte que os outros. Cuidado.');
+      Utils.enter();
     }
+    return Combate.iniciar(personagem, inimigo);
+  }
 
-    if (evento.tipo === 'escolha') {
-      return EventoEngine._executarEscolha(evento, personagem, estadoJogo);
+  static executar(evento, personagem, estadoJogo, area) {
+    const contexto = EventoEngine.construirContexto(personagem, estadoJogo, area);
+    EventoEngine.narrar(evento.template_narrativo, contexto);
+
+    if (evento.tipo === 'fogueira') {
+      Fogueira.executar(personagem);
+    } else if (evento.tipo === 'escolha') {
+      EventoEngine._executarEscolha(evento, personagem, estadoJogo);
     }
 
     return { resultado: 'continuar' };
@@ -113,6 +117,31 @@ class EventoEngine {
         const item = itensData[opcao.item_id];
         personagem.adicionarItem(item);
         console.log('\nVoce encontrou: ' + item.nome + '! — ' + item.descricao);
+        break;
+      }
+
+      case 'arriscar': {
+        if (Math.random() < opcao.chance) {
+          const moedas = Utils.aleatorio(opcao.moedas_min, opcao.moedas_max);
+          personagem.moedas += moedas;
+          console.log('\nSorte! Voce encontrou ' + moedas + ' moedas.');
+        } else {
+          personagem.receberDano(opcao.dano);
+          console.log('\nUma armadilha! Voce perdeu ' + opcao.dano + ' de vida.');
+          console.log('Vida: ' + personagem.vidaAtual + '/' + personagem.vidaMax);
+        }
+        break;
+      }
+
+      case 'altar': {
+        if (personagem.moedas < opcao.custo) {
+          console.log('\nMoedas insuficientes! Voce tem ' + personagem.moedas + ' moedas.');
+          break;
+        }
+        personagem.moedas -= opcao.custo;
+        const atributo = Utils.sortear(Object.keys(personagem.atributos));
+        personagem.aumentarAtributo(atributo);
+        console.log('\nO altar brilha. ' + Fogueira.SIGLAS[atributo] + ' aumentou para ' + personagem.atributos[atributo] + '!');
         break;
       }
 
