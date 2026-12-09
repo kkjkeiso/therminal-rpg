@@ -99,7 +99,21 @@
     "drop_item": null,
     "drop_item_tipo": "consumivel",
     "drop_chance": 0,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Soco Sismico",
+        "aviso": "recua o punho de pedra, e o chao comeca a tremer...",
+        "multiplicador": 2.0,
+        "peso": 1
+      }
+    ]
   },
   "servente_vampiro": {
     "id": "servente_vampiro",
@@ -119,7 +133,19 @@
     "drop_item": "pocao_vida_maior",
     "drop_item_tipo": "consumivel",
     "drop_chance": 35,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "drenar",
+        "nome": "Mordida",
+        "peso": 1
+      }
+    ]
   },
   "cavaleiro_morto": {
     "id": "cavaleiro_morto",
@@ -153,7 +179,31 @@
     "drop_item": "adaga_sombra",
     "drop_item_tipo": "arma",
     "drop_chance": 100,
-    "e_boss": true
+    "e_boss": true,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "nome": "Chicote de Galhos",
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Esmagar com Raizes",
+        "aviso": "crava os bracos no chao. As raizes comecam a se erguer...",
+        "multiplicador": 2.2,
+        "peso": 1
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Espinhos Venenosos",
+        "efeito": "veneno",
+        "turnos": 3,
+        "dano_efeito": 4,
+        "multiplicador": 0.7,
+        "peso": 1
+      }
+    ]
   },
   "guardiao_ruinas": {
     "id": "guardiao_ruinas",
@@ -170,27 +220,78 @@
     "drop_item": "grimorio_sangue",
     "drop_item_tipo": "arma",
     "drop_chance": 100,
-    "e_boss": true
+    "e_boss": true,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "nome": "Martelada",
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Martelo Espiritual",
+        "aviso": "ergue o martelo, que comeca a brilhar com luz branca...",
+        "multiplicador": 2.4,
+        "peso": 1
+      },
+      {
+        "tipo": "fortalecer",
+        "nome": "Barreira Runica",
+        "defesa": 4,
+        "turnos": 2,
+        "peso": 1
+      }
+    ]
   },
   "vampiro_ancestral": {
     "id": "vampiro_ancestral",
     "nome": "Vampiro Ancestral",
     "artigo": "o",
-    "vida": 140,
+    "vida": 130,
     "defesa": 5,
     "dano_base": 14,
     "arma_nome": "cajado ancestral",
     "artigo_arma": "um",
     "habilidade_especial": "drenar_alma",
-    "dano_drenar": 7,
-    "cura_drenar": 7,
+    "dano_drenar": 6,
+    "cura_drenar": 6,
     "exp": 300,
     "moedas_min": 100,
     "moedas_max": 100,
     "drop_item": "cajado_ancestral",
     "drop_item_tipo": "arma",
     "drop_chance": 100,
-    "e_boss": true
+    "e_boss": true,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "nome": "Garras de Sangue",
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "drenar",
+        "nome": "Drenar Alma",
+        "peso": 1
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Lua de Sangue",
+        "aviso": "ergue os bracos. A lua la fora fica vermelha...",
+        "multiplicador": 2.5,
+        "peso": 1
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Mordida Ancestral",
+        "efeito": "sangramento",
+        "turnos": 3,
+        "dano_efeito": 5,
+        "multiplicador": 0.7,
+        "peso": 1
+      }
+    ]
   },
   "aranha_tecela": {
     "id": "aranha_tecela",
@@ -207,7 +308,23 @@
     "drop_item": "pocao_vida",
     "drop_item_tipo": "consumivel",
     "drop_chance": 20,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 2,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Picada Venenosa",
+        "efeito": "veneno",
+        "turnos": 3,
+        "dano_efeito": 3,
+        "multiplicador": 0.7,
+        "peso": 1
+      }
+    ]
   },
   "espectro_errante": {
     "id": "espectro_errante",
@@ -278,7 +395,23 @@
     "drop_item": "pocao_mana",
     "drop_item_tipo": "consumivel",
     "drop_chance": 35,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 2,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Maldicao do Lodo",
+        "efeito": "veneno",
+        "turnos": 3,
+        "dano_efeito": 3,
+        "multiplicador": 0.7,
+        "peso": 1
+      }
+    ]
   },
   "lobo_gelo": {
     "id": "lobo_gelo",
@@ -295,7 +428,23 @@
     "drop_item": "pocao_vida",
     "drop_item_tipo": "consumivel",
     "drop_chance": 20,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Mordida Congelante",
+        "efeito": "congelado",
+        "turnos": 1,
+        "dano_efeito": 0,
+        "multiplicador": 0.6,
+        "peso": 1
+      }
+    ]
   },
   "troll_neve": {
     "id": "troll_neve",
@@ -312,7 +461,21 @@
     "drop_item": "pocao_vida_maior",
     "drop_item_tipo": "consumivel",
     "drop_chance": 15,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Pancada Brutal",
+        "aviso": "ergue a clava acima da cabeca...",
+        "multiplicador": 2.0,
+        "peso": 1
+      }
+    ]
   },
   "andarilho_congelado": {
     "id": "andarilho_congelado",
@@ -397,7 +560,23 @@
     "drop_item": "pocao_vida",
     "drop_item_tipo": "consumivel",
     "drop_chance": 20,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 2,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Cuspe de Fogo",
+        "efeito": "queimadura",
+        "turnos": 2,
+        "dano_efeito": 5,
+        "multiplicador": 0.7,
+        "peso": 1
+      }
+    ]
   },
   "cultista_chamas": {
     "id": "cultista_chamas",
@@ -414,7 +593,23 @@
     "drop_item": "pocao_mana",
     "drop_item_tipo": "consumivel",
     "drop_chance": 30,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 2,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Ritual Ardente",
+        "efeito": "queimadura",
+        "turnos": 2,
+        "dano_efeito": 5,
+        "multiplicador": 0.7,
+        "peso": 1
+      }
+    ]
   },
   "servo_magma": {
     "id": "servo_magma",
@@ -448,7 +643,23 @@
     "drop_item": "pocao_vida",
     "drop_item_tipo": "consumivel",
     "drop_chance": 25,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 2,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Garra Infecta",
+        "efeito": "veneno",
+        "turnos": 3,
+        "dano_efeito": 3,
+        "multiplicador": 0.7,
+        "peso": 1
+      }
+    ]
   },
   "sacerdote_ossos": {
     "id": "sacerdote_ossos",
@@ -485,7 +696,21 @@
     "drop_item": "pocao_vida_maior",
     "drop_item_tipo": "consumivel",
     "drop_chance": 15,
-    "e_boss": false
+    "e_boss": false,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Golpe Giratorio",
+        "aviso": "gira o montante em um arco largo...",
+        "multiplicador": 2.0,
+        "peso": 1
+      }
+    ]
   },
   "mae_lodo": {
     "id": "mae_lodo",
@@ -505,7 +730,35 @@
     "drop_item": "foice_carmesim",
     "drop_item_tipo": "arma",
     "drop_chance": 100,
-    "e_boss": true
+    "e_boss": true,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "nome": "Onda de Lama",
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "drenar",
+        "nome": "Sugar a Vida",
+        "peso": 1
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Jato de Podridao",
+        "efeito": "veneno",
+        "turnos": 3,
+        "dano_efeito": 5,
+        "multiplicador": 0.7,
+        "peso": 1
+      },
+      {
+        "tipo": "cura",
+        "nome": "Absorver o Lodo",
+        "percentual": 0.12,
+        "peso": 1
+      }
+    ]
   },
   "jarl_congelado": {
     "id": "jarl_congelado",
@@ -522,7 +775,31 @@
     "drop_item": "lamina_gelida",
     "drop_item_tipo": "arma",
     "drop_chance": 100,
-    "e_boss": true
+    "e_boss": true,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "nome": "Machadada",
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Golpe da Avalanche",
+        "aviso": "levanta o machado colossal. A neve ao redor comeca a girar...",
+        "multiplicador": 2.3,
+        "peso": 1
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Sopro Glacial",
+        "efeito": "congelado",
+        "turnos": 1,
+        "dano_efeito": 0,
+        "multiplicador": 0.6,
+        "peso": 1
+      }
+    ]
   },
   "reitora_afogada": {
     "id": "reitora_afogada",
@@ -539,7 +816,30 @@
     "drop_item": "cajado_lunar",
     "drop_item_tipo": "arma",
     "drop_chance": 100,
-    "e_boss": true
+    "e_boss": true,
+    "golpes": [
+      {
+        "tipo": "charada",
+        "nome": "Charada da Reitora",
+        "a_cada": 2,
+        "fala": "abre um livro encharcado: 'Responda, se for capaz.'"
+      },
+      {
+        "tipo": "ataque",
+        "peso": 2,
+        "nome": "Raio Arcano",
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Afogar",
+        "efeito": "afogando",
+        "turnos": 3,
+        "dano_efeito": 5,
+        "multiplicador": 0.5,
+        "peso": 1
+      }
+    ]
   },
   "senhor_brasa": {
     "id": "senhor_brasa",
@@ -556,7 +856,31 @@
     "drop_item": "martelo_magma",
     "drop_item_tipo": "arma",
     "drop_chance": 100,
-    "e_boss": true
+    "e_boss": true,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "nome": "Punho Incandescente",
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Erupcao",
+        "aviso": "afunda o martelo no magma. O chao comeca a rachar e brilhar...",
+        "multiplicador": 2.5,
+        "peso": 1
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Chuva de Brasas",
+        "efeito": "queimadura",
+        "turnos": 2,
+        "dano_efeito": 7,
+        "multiplicador": 0.7,
+        "peso": 1
+      }
+    ]
   },
   "rei_sem_tumulo": {
     "id": "rei_sem_tumulo",
@@ -576,6 +900,35 @@
     "drop_item": "sino_sepulcral",
     "drop_item_tipo": "arma",
     "drop_chance": 100,
-    "e_boss": true
+    "e_boss": true,
+    "golpes": [
+      {
+        "tipo": "ataque",
+        "peso": 3,
+        "nome": "Cetro Funebre",
+        "multiplicador": 1.0
+      },
+      {
+        "tipo": "drenar",
+        "nome": "Colher Almas",
+        "peso": 1
+      },
+      {
+        "tipo": "efeito",
+        "nome": "Lamina Funebre",
+        "efeito": "sangramento",
+        "turnos": 3,
+        "dano_efeito": 5,
+        "multiplicador": 0.7,
+        "peso": 1
+      },
+      {
+        "tipo": "pesado",
+        "nome": "Julgamento Final",
+        "aviso": "aponta o cetro para voce e comeca um canto funebre...",
+        "multiplicador": 2.2,
+        "peso": 1
+      }
+    ]
   }
 }

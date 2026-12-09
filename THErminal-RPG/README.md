@@ -53,7 +53,10 @@ node main.js
 - **9 classes jogáveis** com atributos, armas e habilidades únicas (dano, crítico, cura e roubo de vida)
 - **Sistema de scaling de atributos** — o dano da arma escala com o atributo correto da classe
 - **Habilidade especial** por classe com custo de mana
-- **Combate por turnos** com opções de atacar, usar habilidade, usar item e fugir
+- **Combate por turnos** com opções de atacar, usar habilidade, defender, usar item e fugir
+- **Golpes variados dos inimigos** — golpes pesados anunciados um turno antes (hora de defender!), cura, aumento de defesa e roubo de vida
+- **Efeitos de status** — veneno, queimadura, sangramento, afogamento e congelamento (perde o turno)
+- **Charadas** contra a Reitora Afogada: você escolhe a dificuldade, e quanto mais difícil, maior o dano ao acertar ou errar
 - **Crítico** — Bola de Fogo do Mago tem 30% de chance de causar 1,5× de dano
 - **Level up** com escolha manual de atributo para aumentar
 - **Inventário e loja** na aldeia hub, com poções e armas (a loja confere os requisitos de atributo)
@@ -94,11 +97,12 @@ THErminal-RPG/
 │   ├── data/                      # Dados do jogo em JSON (configuração pura)
 │   │   ├── classes.json           # Atributos, arma inicial e habilidade de cada classe
 │   │   ├── armas.json             # Todas as armas com dano base e atributo de scaling
-│   │   ├── inimigos.json          # Bestiário completo com drops, EXP e habilidades especiais
+│   │   ├── inimigos.json          # Bestiário completo com drops, EXP e golpes de cada inimigo
 │   │   ├── itens.json             # Itens consumíveis (poções) com efeitos e preços
 │   │   ├── areas.json             # Mapas: textos, inimigos e chefe de cada área
 │   │   ├── eventos.json           # Eventos especiais (fogueira, mercador, baú, altar...) com templates
 │   │   ├── encontros.json         # Narrativas genéricas de combate, usadas por qualquer inimigo
+│   │   ├── charadas.json          # Charadas da Reitora Afogada (fácil, média e difícil)
 │   │   └── historia.json          # Textos de abertura, aldeia, game over e créditos
 │   │
 │   ├── models/                    # Classes de domínio (POO)
@@ -107,7 +111,7 @@ THErminal-RPG/
 │   │
 │   ├── services/                  # Lógica de negócio
 │   │   ├── PersonagemFactory.js   # Cria e reconstrói personagens (incluindo carregamento de save)
-│   │   ├── Combate.js             # Motor de combate por turnos com menu de ações
+│   │   ├── Combate.js             # Combate por turnos: ações, golpes, efeitos de status e charadas
 │   │   ├── EventoEngine.js        # Sorteia eventos, preenche templates e executa consequências
 │   │   ├── Rota.js                # Sorteia a ordem das áreas de cada jogatina
 │   │   └── SalvarJogo.js          # Serialização e deserialização do estado em save.json

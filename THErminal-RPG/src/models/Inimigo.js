@@ -19,6 +19,16 @@ class Inimigo {
     this.dano_drenar = dados.dano_drenar || 0;
     this.cura_drenar = dados.cura_drenar || 0;
     this.e_boss = dados.e_boss || false;
+    this.golpes = dados.golpes || Inimigo._golpesPadrao(dados);
+    this.preparando = null;
+    this.bonusDefesa = 0;
+    this.turnosFortalecido = 0;
+  }
+
+  static _golpesPadrao(dados) {
+    const golpes = [{ tipo: 'ataque', peso: 2, multiplicador: 1 }];
+    if (dados.habilidade_especial) golpes.push({ tipo: 'drenar', nome: 'Drenar Vida', peso: 1 });
+    return golpes;
   }
 
   static criar(dados, etapa = 0, elite = false) {
@@ -33,6 +43,11 @@ class Inimigo {
       d.exp = Math.round(d.exp * (1 + 0.5 * etapa));
       d.moedas_min = Math.round(d.moedas_min * (1 + 0.4 * etapa));
       d.moedas_max = Math.round(d.moedas_max * (1 + 0.4 * etapa));
+      if (d.golpes) {
+        d.golpes = d.golpes.map(g => g.dano_efeito
+          ? Object.assign({}, g, { dano_efeito: Math.round(g.dano_efeito * (1 + 0.12 * etapa)) })
+          : g);
+      }
     }
 
     if (elite) {
@@ -63,17 +78,33 @@ class Inimigo {
     return Math.max(this.dano_base + variacao, 1);
   }
 
-  usarHabilidadeEspecial(alvo) {
-    if (!this.habilidade_especial) return null;
-    if (
-      this.habilidade_especial === 'drenar_vida' ||
-      this.habilidade_especial === 'drenar_alma'
-    ) {
-      alvo.receberDano(this.dano_drenar);
-      this.vidaAtual = Math.min(this.vidaAtual + this.cura_drenar, this.vidaMax);
-      return { tipo: 'drenar', dano: this.dano_drenar, cura: this.cura_drenar };
+  escolherGolpe(turno) {
+    const fixo = this.golpes.find(g => g.a_cada && turno % g.a_cada === 0);
+    if (fixo) return fixo;
+
+    const sorteaveis = this.golpes.filter(g => !g.a_cada);
+    const total = sorteaveis.reduce((soma, g) => soma + (g.peso || 1), 0);
+    let rand = Math.random() * total;
+    for (const golpe of sorteaveis) {
+      rand -= (golpe.peso || 1);
+      if (rand <= 0) return golpe;
     }
-    return null;
+    return sorteaveis[sorteaveis.length - 1];
+  }
+
+  fortalecer(bonus, turnos) {
+    this.defesa += bonus - this.bonusDefesa;
+    this.bonusDefesa = bonus;
+    this.turnosFortalecido = turnos;
+  }
+
+  fimDoTurno() {
+    if (this.turnosFortalecido === 0) return;
+    this.turnosFortalecido--;
+    if (this.turnosFortalecido === 0) {
+      this.defesa -= this.bonusDefesa;
+      this.bonusDefesa = 0;
+    }
   }
 
   gerarMoedas() {

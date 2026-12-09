@@ -1,0 +1,32 @@
+{
+  "facil": [
+    { "pergunta": "O que e, o que e: quanto mais se tira, maior fica?", "opcoes": ["Um buraco", "Uma divida", "Uma sombra", "Um rio"] },
+    { "pergunta": "Tem dentes, mas nao morde.", "opcoes": ["Um pente", "Uma pedra", "Um livro", "Uma vela"] },
+    { "pergunta": "Cai em pe e corre deitada.", "opcoes": ["A chuva", "A folha", "A flecha", "A cobra"] },
+    { "pergunta": "Tem pescoco, mas nao tem cabeca.", "opcoes": ["Uma garrafa", "Uma vela", "Uma espada", "Uma cadeira"] },
+    { "pergunta": "Quanto mais seca, mais molhada fica.", "opcoes": ["Uma toalha", "A areia", "Uma pedra", "Uma vela"] },
+    { "pergunta": "Tem cidades, mas nao tem casas. Tem rios, mas nao tem agua.", "opcoes": ["Um mapa", "Um livro", "Um sonho", "Um quadro"] },
+    { "pergunta": "Tem olho, mas nao enxerga.", "opcoes": ["Uma agulha", "Uma pedra", "Uma corda", "Uma moeda"] },
+    { "pergunta": "Sobe e desce, mas nunca sai do lugar.", "opcoes": ["Uma escada", "Um muro", "Uma ponte", "Um telhado"] }
+  ],
+  "medio": [
+    { "pergunta": "Quanto mais voce tem, menos voce ve.", "opcoes": ["A escuridao", "O ouro", "A idade", "O sono"] },
+    { "pergunta": "Basta dizer meu nome para que eu me quebre.", "opcoes": ["O silencio", "O espelho", "A vela", "A corrente"] },
+    { "pergunta": "Pertence a voce, mas os outros usam mais do que voce.", "opcoes": ["Seu nome", "Sua sombra", "Sua casa", "Sua voz"] },
+    { "pergunta": "Esta sempre a caminho, mas nunca chega.", "opcoes": ["O amanha", "O rio", "O vento", "A carta"] },
+    { "pergunta": "Corre sem pernas, ruge sem boca, tem leito mas nunca dorme.", "opcoes": ["O rio", "O vento", "O fogo", "O trovao"] },
+    { "pergunta": "Nasce grande e morre pequena.", "opcoes": ["A vela", "A montanha", "A moeda", "O livro"] },
+    { "pergunta": "Viaja o mundo inteiro sem sair do seu canto.", "opcoes": ["O selo", "O mapa", "A bussola", "A lua"] },
+    { "pergunta": "Tem coroa, mas nao e rei. Tem escamas, mas nao e peixe.", "opcoes": ["O abacaxi", "A cebola", "O lagarto", "A pinha"] }
+  ],
+  "dificil": [
+    { "pergunta": "Um pai e um filho somam 36 anos. O pai tem 30 anos a mais que o filho. Quantos anos tem o filho?", "opcoes": ["3", "6", "4", "2"] },
+    { "pergunta": "Se tres magos fazem tres pocoes em tres minutos, quantos minutos cem magos levam para fazer cem pocoes?", "opcoes": ["3", "100", "33", "1"] },
+    { "pergunta": "Aparece uma vez em um minuto, duas vezes em um momento e nunca em cem anos.", "opcoes": ["A letra M", "O tempo", "Um suspiro", "A lua"] },
+    { "pergunta": "Um pastor tem 17 ovelhas. Todas, exceto 9, morreram. Quantas sobraram?", "opcoes": ["9", "8", "17", "0"] },
+    { "pergunta": "Qual e o proximo numero: 2, 3, 5, 7, 11, ...?", "opcoes": ["13", "12", "15", "14"] },
+    { "pergunta": "Sou leve como uma pena, mas nem o homem mais forte me segura por muito tempo.", "opcoes": ["O folego", "A fumaca", "O tempo", "A luz"] },
+    { "pergunta": "O rico precisa, o pobre tem, e se voce comer, morre.", "opcoes": ["Nada", "Pao", "Ouro", "Agua"] },
+    { "pergunta": "Uma lesma sobe um poco de 10 metros: 3 metros de dia e escorrega 2 a noite. Em quantos dias ela sai do poco?", "opcoes": ["8", "10", "7", "9"] }
+  ]
+}
